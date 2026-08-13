@@ -1,0 +1,10 @@
+{
+  "description": "Build a personalized, interactive portfolio that showcases your brand and engages visitors to highlight your skills and projects effectively.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
