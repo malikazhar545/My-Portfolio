@@ -12,7 +12,7 @@ import { services, skills } from '../data/site'
 
 const stats = [
   { value: '200+', label: 'client projects' },
-  { value: '09', label: 'selected websites' },
+  { value: String(projects.length).padStart(2, '0'), label: 'selected websites' },
   { value: '03+', label: 'years design experience' },
   { value: 'Remote', label: 'international workflow' },
 ]

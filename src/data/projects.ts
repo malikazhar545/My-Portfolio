@@ -1,3 +1,5 @@
+import salesgenzDark from '../imports/salesgenz-dark.jpg'
+
 export type Project = {
   id: string
   number: string
@@ -17,12 +19,58 @@ export type Project = {
   ownershipNote?: string
   launchNote?: string
   featured?: boolean
+  /** Capture the live site in this colour scheme (the site must honour prefers-color-scheme). */
+  previewTheme?: 'light' | 'dark'
+  /** Saved screenshot shown if the live capture can't be fetched. */
+  previewImage?: string
 }
 
 export const projects: Project[] = [
   {
-    id: 'provilynx',
+    id: 'inventive-research-group',
     number: '01',
+    title: 'Inventive Research Group',
+    url: 'https://inventiveresearchgroup.com/',
+    secondaryUrl: 'https://cable-cable-92434782.figma.site/',
+    secondaryLabel: 'View original Figma design',
+    category: 'Corporate Website · UI/UX',
+    filter: 'UI/UX',
+    year: '2026',
+    role: 'UI/UX & Graphic Designer',
+    tools: ['Figma', 'Web UI', 'Mobile UI'],
+    status: 'Designed in Figma · Now live',
+    summary:
+      'A complete modern redesign for a B2B market research company, designed in Figma and launched live across web and mobile experiences.',
+    detail:
+      'The redesign gives the company a stronger digital presence through clear service communication, modern layouts, visual consistency, and responsive user journeys. The interface was designed in Figma and later developed and published as the live Inventive Research Group website.',
+    accent: '#2656D8',
+    launchNote:
+      'The original Figma design became the live Inventive Research Group website. The production build may contain development-led adjustments made after design delivery.',
+    featured: true,
+  },
+  {
+    id: 'salesgenz',
+    number: '02',
+    title: 'SalesGenz',
+    url: 'https://great-santa-53961846.figma.site/',
+    category: 'Agency Website · UI/UX Design',
+    filter: 'UI/UX',
+    year: '2026',
+    role: 'UI/UX Designer',
+    tools: ['Figma', 'Web UI', 'Responsive Design'],
+    status: 'Designed in Figma · Live on Figma Sites',
+    summary:
+      'A conversion-focused website for a done-for-you outbound sales agency, built around one clear promise: a calendar filled with qualified meetings.',
+    detail:
+      'The interface turns a complex outbound service (email infrastructure, ICP research, sequences, and phone outreach) into a simple story. An animated calendar hero, proof-point stats, a day-by-day onboarding timeline, and clear service, industry, and pricing sections guide B2B buyers toward booking a call.',
+    accent: '#5B6CF0',
+    // The design is dark-mode first, so the preview shows it that way.
+    previewTheme: 'dark',
+    previewImage: salesgenzDark,
+  },
+  {
+    id: 'provilynx',
+    number: '03',
     title: 'Provilynx',
     url: 'https://provilynx.com/',
     secondaryUrl: 'https://broom-pouch-91818502.figma.site/',
@@ -40,11 +88,10 @@ export const projects: Project[] = [
     accent: '#0E86BE',
     launchNote:
       'The original Figma design was approved by the client and became the live Provilynx website. The production build may contain development-led adjustments made after design delivery.',
-    featured: true,
   },
   {
     id: 'figma-concept-two',
-    number: '02',
+    number: '04',
     title: 'Figma Website Experience 02',
     url: 'https://sculpt-script-07440963.figma.site/',
     category: 'UI/UX · Web Design',
@@ -60,7 +107,7 @@ export const projects: Project[] = [
   },
   {
     id: 'molly-thurmann',
-    number: '03',
+    number: '05',
     title: 'Molly Thurmann',
     url: 'https://mollythurmann.com/',
     category: 'Author Website · WordPress',
@@ -76,7 +123,7 @@ export const projects: Project[] = [
   },
   {
     id: 'am-dusk',
-    number: '04',
+    number: '06',
     title: 'A. M. Dusk Author Website',
     url: 'https://amduskauthor.com/',
     category: 'Author Website · WordPress',
@@ -92,7 +139,7 @@ export const projects: Project[] = [
   },
   {
     id: 'pure-wellness',
-    number: '05',
+    number: '07',
     title: 'Pure Miami Wellness',
     url: 'https://purewellnesmia.com/',
     category: 'E-commerce · Wellness',
@@ -107,24 +154,8 @@ export const projects: Project[] = [
     accent: '#72B7A5',
   },
   {
-    id: 'inventive-research-group',
-    number: '06',
-    title: 'Inventive Research Group',
-    url: 'https://inventiveresearchgroup.com/',
-    category: 'Corporate Website · UI/UX',
-    filter: 'UI/UX',
-    year: '2026',
-    role: 'UI/UX & Graphic Designer',
-    tools: ['Figma', 'Web UI', 'Mobile UI'],
-    summary:
-      'A complete modern redesign for a B2B market research company across web and mobile experiences.',
-    detail:
-      'The redesign gives the company a stronger digital presence through clear service communication, modern layouts, visual consistency, and responsive user journeys.',
-    accent: '#2656D8',
-  },
-  {
     id: 'influx-communications',
-    number: '07',
+    number: '08',
     title: 'Influx Communications',
     url: 'https://influx-communication.netlify.app/',
     category: 'Creative Website · Web Design',
@@ -140,7 +171,7 @@ export const projects: Project[] = [
   },
   {
     id: 'az-manpower',
-    number: '08',
+    number: '09',
     title: 'AZ Manpower',
     url: 'https://azmanpower.com/',
     category: 'Recruitment Website · Web Design',
@@ -158,7 +189,7 @@ export const projects: Project[] = [
   },
   {
     id: 'legacy-counselling-network',
-    number: '09',
+    number: '10',
     title: 'Legacy Counselling Network',
     url: 'http://legacycounsellingnetwork.com/',
     category: 'Consultancy Website · Web Design',

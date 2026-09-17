@@ -1,7 +1,9 @@
 {
-  "description": "Build a personalized, interactive portfolio that showcases your brand and engages visitors to highlight your skills and projects effectively.",
+  "title": "Muhammad Azhar Shahzad — UI/UX & Graphic Designer",
+  "description": "Portfolio of Muhammad Azhar Shahzad, a UI/UX, web and graphic designer from Lahore, Pakistan, creating modern websites, Figma interfaces, WordPress sites and social media design for brands worldwide.",
+  "language": "en",
   "robots": {
-    "index": false
+    "index": true
   },
   "accessibility": {
     "addBypassLinks": false,

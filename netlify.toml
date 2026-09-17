@@ -1,0 +1,13 @@
+[build]
+  command = "pnpm build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  PNPM_VERSION = "10.34.3"
+
+# Single-page app: let React Router handle every path (e.g. /projects/salesgenz).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
