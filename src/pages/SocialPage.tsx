@@ -37,9 +37,8 @@ export default function SocialPage() {
               A 200+ client design library, curated down to the strongest work.
             </h1>
             <p className="mt-7 max-w-[62ch] text-[18px] leading-[1.68] text-[#BDEBFF]/90 lg:text-[21px]">
-              {socialPosts.length} selected 4:5 designs from client campaigns across publishing,
-              property, wellness, and professional services — a category-based selection rather
-              than an overwhelming dump of work.
+              {socialPosts.length} social media creatives I designed as a Senior UI/UX Designer,
+              spanning healthcare, retail, technology, education, and food and beverage brands.
             </p>
           </div>
         </div>

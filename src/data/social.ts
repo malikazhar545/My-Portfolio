@@ -1,69 +1,369 @@
 export type SocialPost = {
   id: string
   src: string
-  /** Position in the original filename order — used to detect same-batch work. */
   order: number
 }
 
-/**
- * Real client social media designs, imported straight from /src/imports/social.
- * Adding or removing a file in that folder updates every showcase automatically.
- */
-const modules = import.meta.glob<string>('../imports/social/*.{jpeg,jpg,png,webp}', {
-  eager: true,
-  import: 'default',
-})
+// Same fixed order and original assets as Vynuro's social gallery.
 
-const ordered: SocialPost[] = Object.entries(modules)
-  .sort(([a], [b]) => a.localeCompare(b))
-  .map(([path, src], order) => ({
-    id: path.split('/').pop()!.replace(/\.\w+$/, ''),
-    src,
-    order,
-  }))
+export const socialPosts: SocialPost[] = [
+  {
+    id: "post-01",
 
-/**
- * Designs arrive grouped by client — files captured together sit next to each
- * other — so a straight listing shows near-identical work side by side. Shuffle
- * on load, then push apart any neighbours that came from the same batch.
- */
-function scatter(posts: SocialPost[]): SocialPost[] {
-  const out = [...posts]
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[out[i], out[j]] = [out[j], out[i]]
-  }
+    src: "/images/social/post-01.webp",
 
-  const sameBatch = (a: SocialPost, b: SocialPost) => Math.abs(a.order - b.order) <= 2
+    order: 0,
+  },
 
-  // A single sweep can strand a clash near the end, so repeat until clean.
-  for (let pass = 0; pass < 6; pass++) {
-    let clashes = 0
-    for (let i = 1; i < out.length; i++) {
-      if (!sameBatch(out[i - 1], out[i])) continue
-      clashes++
-      // Any slot where swapping separates this pair without creating another.
-      const swap = out.findIndex(
-        (candidate, k) =>
-          k !== i &&
-          k !== i - 1 &&
-          !sameBatch(out[i - 1], candidate) &&
-          (k === 0 || !sameBatch(out[k - 1], out[i])) &&
-          (k === out.length - 1 || !sameBatch(out[i], out[k + 1])),
-      )
-      if (swap >= 0) [out[i], out[swap]] = [out[swap], out[i]]
-    }
-    if (clashes === 0) break
-  }
-  return out
-}
+  {
+    id: "post-08",
 
-/** Shuffled once per load, so every view shares the same running order. */
-export const socialPosts: SocialPost[] = scatter(ordered)
+    src: "/images/social/post-08.webp",
 
-/** Split into N interleaved rows so each marquee row shows different work. */
+    order: 1,
+  },
+
+  {
+    id: "post-15",
+
+    src: "/images/social/post-15.webp",
+
+    order: 2,
+  },
+
+  {
+    id: "post-22",
+
+    src: "/images/social/post-22.webp",
+
+    order: 3,
+  },
+
+  {
+    id: "post-29",
+
+    src: "/images/social/post-29.webp",
+
+    order: 4,
+  },
+
+  {
+    id: "post-36",
+
+    src: "/images/social/post-36.webp",
+
+    order: 5,
+  },
+
+  {
+    id: "post-43",
+
+    src: "/images/social/post-43.webp",
+
+    order: 6,
+  },
+
+  {
+    id: "post-06",
+
+    src: "/images/social/post-06.webp",
+
+    order: 7,
+  },
+
+  {
+    id: "post-13",
+
+    src: "/images/social/post-13.webp",
+
+    order: 8,
+  },
+
+  {
+    id: "post-20",
+
+    src: "/images/social/post-20.webp",
+
+    order: 9,
+  },
+
+  {
+    id: "post-27",
+
+    src: "/images/social/post-27.webp",
+
+    order: 10,
+  },
+
+  {
+    id: "post-34",
+
+    src: "/images/social/post-34.webp",
+
+    order: 11,
+  },
+
+  {
+    id: "post-41",
+
+    src: "/images/social/post-41.webp",
+
+    order: 12,
+  },
+
+  {
+    id: "post-04",
+
+    src: "/images/social/post-04.webp",
+
+    order: 13,
+  },
+
+  {
+    id: "post-11",
+
+    src: "/images/social/post-11.webp",
+
+    order: 14,
+  },
+
+  {
+    id: "post-18",
+
+    src: "/images/social/post-18.webp",
+
+    order: 15,
+  },
+
+  {
+    id: "post-25",
+
+    src: "/images/social/post-25.webp",
+
+    order: 16,
+  },
+
+  {
+    id: "post-32",
+
+    src: "/images/social/post-32.webp",
+
+    order: 17,
+  },
+
+  {
+    id: "post-39",
+
+    src: "/images/social/post-39.webp",
+
+    order: 18,
+  },
+
+  {
+    id: "post-02",
+
+    src: "/images/social/post-02.webp",
+
+    order: 19,
+  },
+
+  {
+    id: "post-09",
+
+    src: "/images/social/post-09.webp",
+
+    order: 20,
+  },
+
+  {
+    id: "post-16",
+
+    src: "/images/social/post-16.webp",
+
+    order: 21,
+  },
+
+  {
+    id: "post-23",
+
+    src: "/images/social/post-23.webp",
+
+    order: 22,
+  },
+
+  {
+    id: "post-30",
+
+    src: "/images/social/post-30.webp",
+
+    order: 23,
+  },
+
+  {
+    id: "post-37",
+
+    src: "/images/social/post-37.webp",
+
+    order: 24,
+  },
+
+  {
+    id: "post-44",
+
+    src: "/images/social/post-44.webp",
+
+    order: 25,
+  },
+
+  {
+    id: "post-07",
+
+    src: "/images/social/post-07.webp",
+
+    order: 26,
+  },
+
+  {
+    id: "post-14",
+
+    src: "/images/social/post-14.webp",
+
+    order: 27,
+  },
+
+  {
+    id: "post-21",
+
+    src: "/images/social/post-21.webp",
+
+    order: 28,
+  },
+
+  {
+    id: "post-28",
+
+    src: "/images/social/post-28.webp",
+
+    order: 29,
+  },
+
+  {
+    id: "post-35",
+
+    src: "/images/social/post-35.webp",
+
+    order: 30,
+  },
+
+  {
+    id: "post-42",
+
+    src: "/images/social/post-42.webp",
+
+    order: 31,
+  },
+
+  {
+    id: "post-05",
+
+    src: "/images/social/post-05.webp",
+
+    order: 32,
+  },
+
+  {
+    id: "post-12",
+
+    src: "/images/social/post-12.webp",
+
+    order: 33,
+  },
+
+  {
+    id: "post-19",
+
+    src: "/images/social/post-19.webp",
+
+    order: 34,
+  },
+
+  {
+    id: "post-26",
+
+    src: "/images/social/post-26.webp",
+
+    order: 35,
+  },
+
+  {
+    id: "post-33",
+
+    src: "/images/social/post-33.webp",
+
+    order: 36,
+  },
+
+  {
+    id: "post-40",
+
+    src: "/images/social/post-40.webp",
+
+    order: 37,
+  },
+
+  {
+    id: "post-03",
+
+    src: "/images/social/post-03.webp",
+
+    order: 38,
+  },
+
+  {
+    id: "post-10",
+
+    src: "/images/social/post-10.webp",
+
+    order: 39,
+  },
+
+  {
+    id: "post-17",
+
+    src: "/images/social/post-17.webp",
+
+    order: 40,
+  },
+
+  {
+    id: "post-24",
+
+    src: "/images/social/post-24.webp",
+
+    order: 41,
+  },
+
+  {
+    id: "post-31",
+
+    src: "/images/social/post-31.webp",
+
+    order: 42,
+  },
+
+  {
+    id: "post-38",
+
+    src: "/images/social/post-38.webp",
+
+    order: 43,
+  },
+]
+
 export function socialRows(count: number): SocialPost[][] {
   const rows: SocialPost[][] = Array.from({ length: count }, () => [])
+
   socialPosts.forEach((post, i) => rows[i % count].push(post))
+
   return rows
 }

@@ -1,0 +1,123 @@
+/* Device previews adapted from Vynuro stable components/site/Modern.tsx and modern.css. */
+.vynuro-preview .m-laptop {
+  width: 86%;
+  margin: 0 auto;
+  transition: transform 0.8s var(--m-ease, ease);
+}
+
+.vynuro-preview .m-laptop-lid {
+  position: relative;
+  padding: 2.4% 2.4% 3.2%;
+  border-radius: 16px 16px 6px 6px;
+  background: linear-gradient(180deg, #1a2233, #0b1220);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 34px 60px -24px rgba(3, 14, 48, 0.65);
+}
+
+.vynuro-preview .m-laptop-cam {
+  position: absolute;
+  top: 1%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: #2d3648;
+}
+
+.vynuro-preview .m-laptop-screen {
+  aspect-ratio: 16 / 10;
+  border-radius: 4px;
+}
+
+.vynuro-preview .m-laptop-base {
+  position: relative;
+  width: 116%;
+  height: 14px;
+  margin-left: -8%;
+  border-radius: 2px 2px 18px 18px / 2px 2px 12px 12px;
+  background: linear-gradient(180deg, #e3e8f0 0%, #b7c0cf 60%, #8d97a9 100%);
+  box-shadow: 0 18px 30px -12px rgba(3, 14, 48, 0.45);
+}
+
+.vynuro-preview .m-laptop-base::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 42%;
+  width: 16%;
+  height: 5px;
+  border-radius: 0 0 8px 8px;
+  background: #9aa4b5;
+}
+
+.vynuro-preview .m-stage {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  aspect-ratio: 5 / 4;
+  padding: 12% 0 10%;
+  border-radius: 28px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.vynuro-preview .m-stage.is-blue {
+  background: radial-gradient(120% 90% at 20% 0%, #5b95ff 0%, #0040c1 55%, #00226b 100%);
+}
+
+.vynuro-preview .m-stage.is-sky {
+  background: linear-gradient(165deg, #f2f7ff 0%, #cfe0ff 100%);
+}
+
+.vynuro-preview .m-stage.is-ink {
+  background: radial-gradient(110% 90% at 80% 0%, #1f3d91 0%, #0b1220 62%);
+}
+
+.vynuro-preview .m-stage.is-mist {
+  background: linear-gradient(165deg, #f7f9fc 0%, #dde5f1 100%);
+}
+
+.vynuro-preview .m-stage-glow {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: -30%;
+  width: 80%;
+  aspect-ratio: 1;
+  margin-left: -40%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.45), transparent 65%);
+  opacity: 0.5;
+  transition: opacity 0.6s;
+}
+
+.vynuro-preview .m-flat-shot {
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.06),
+    0 34px 60px -26px rgba(3, 14, 48, 0.55);
+  transition: transform 0.8s var(--m-ease);
+}
+
+.vynuro-preview .m-flat-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 1.4s var(--m-ease);
+}
+
+.vynuro-preview .m-flat-shot.is-laptop {
+  width: 88%;
+  margin: 0 auto;
+}
+
+.vynuro-preview .m-laptop-screen { overflow: hidden; background: white; }
+.vynuro-preview .m-laptop-screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
