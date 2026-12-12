@@ -13,7 +13,7 @@ const links = [
 export function BrandMark() {
   return (
     <span className="flex items-center gap-3">
-      <span aria-hidden="true" className="grid h-11 w-11 place-items-center rounded-xl bg-accent font-display text-sm font-black text-canvas">AZ</span>
+      <img src="/azhar-logo.svg" alt="" width={44} height={44} className="size-11 shrink-0" />
       <span className="font-display text-sm leading-tight font-semibold">
         Muhammad Azhar<br />Shahzad
       </span>

@@ -17,7 +17,7 @@ export default function ProjectCard({
 }) {
   return (
     <article
-      className={`glass-surface group relative flex flex-col overflow-hidden rounded-[26px] p-5 transition-all duration-300 hover:-translate-y-1 sm:p-7 ${
+      className={`project-glass glass-surface group relative flex flex-col overflow-hidden rounded-[26px] p-5 transition-all duration-300 hover:-translate-y-1 sm:p-7 ${
         featured
           ? "border-accent/30 lg:flex-row lg:items-center lg:gap-10 lg:p-9"
           : ""

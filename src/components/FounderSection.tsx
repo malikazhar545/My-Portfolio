@@ -6,7 +6,7 @@ export default function FounderSection() {
       <div className="glass-surface grid overflow-hidden rounded-[1.5rem] md:grid-cols-[1.15fr_.85fr]">
         <div className="p-6 sm:p-10 lg:p-14">
           <Eyebrow>Founder · Vynuro</Eyebrow>
-          <h2 className="mt-5 text-[clamp(2.55rem,6vw,5.25rem)] leading-none font-black">
+          <h2 className="mt-5 text-[clamp(2.55rem,6vw,5.25rem)] leading-none font-bold">
             Building <em className="accent-script">Vynuro.</em>
           </h2>
           <p className="mt-5 max-w-md leading-relaxed text-slate-muted">
@@ -18,7 +18,7 @@ export default function FounderSection() {
         </div>
         <div className="founder-art relative isolate grid min-h-52 place-items-center border-t border-line md:border-t-0 md:border-l" aria-hidden="true">
           <div className="glass-ribbons" aria-hidden="true"><span /><span /></div>
-          <span className="relative font-display text-[clamp(7rem,17vw,15rem)] leading-[.95] font-black tracking-tighter text-white/90">V.</span>
+          <span className="relative font-display text-[clamp(7rem,17vw,15rem)] leading-[.95] font-bold tracking-tighter text-white/90">V.</span>
         </div>
       </div>
     </Section>

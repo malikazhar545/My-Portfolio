@@ -11,7 +11,7 @@ import { services, site } from '../data/site'
 
 const stats = [
   { value: projects.length, label: 'Selected web projects' },
-  { value: '3+', label: 'Years in design' },
+  { value: '4+', label: 'Years in design' },
 ]
 
 export default function HomePage() {

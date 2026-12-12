@@ -20,7 +20,9 @@ export default function PortraitFrame({
           <span />
         </div>
         {failed ? (
-          <span aria-hidden="true" className="absolute inset-0 grid place-items-center font-display text-8xl font-black">AZ</span>
+          <div aria-hidden="true" className="absolute inset-0 grid place-items-center">
+            <img src="/azhar-logo.svg" alt="" width={112} height={112} />
+          </div>
         ) : (
           <img
             src={portrait}
