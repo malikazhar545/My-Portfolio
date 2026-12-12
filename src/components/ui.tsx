@@ -10,11 +10,11 @@ const sizes = {
 }
 
 const variants = {
-  navy: 'bg-[#0A1B3D] text-white shadow-[0_8px_24px_rgba(10,27,61,.22)] hover:bg-[#031B55] hover:shadow-[0_14px_34px_rgba(10,27,61,.3)] focus-visible:outline-[#0A1B3D]',
+  navy: 'button-orange text-canvas focus-visible:outline-accent',
   white:
-    'bg-white text-[#0A1B3D] shadow-[0_8px_24px_rgba(10,27,61,.16)] hover:shadow-[0_14px_34px_rgba(10,27,61,.24)] focus-visible:outline-white',
+    'glass-surface text-ink hover:border-accent/50 focus-visible:outline-white',
   outline:
-    'border border-[#0A1B3D]/35 text-[#0A1B3D] hover:border-[#0A1B3D] hover:bg-[#0A1B3D]/5 focus-visible:outline-[#0A1B3D]',
+    'glass-surface text-ink hover:border-accent hover:bg-canvas focus-visible:outline-accent',
   ghost:
     'border border-white/35 text-white bg-white/8 backdrop-blur-sm hover:bg-white/16 hover:border-white/60 focus-visible:outline-white',
 }
@@ -121,15 +121,15 @@ export function Eyebrow({
   className?: string
 }) {
   const colors = {
-    navy: 'text-[#0A1B3D]',
-    light: 'text-[#BDEBFF]',
-    cyan: 'text-[#0E86BE]',
+    navy: 'text-ink',
+    light: 'text-slate-muted',
+    cyan: 'text-accent',
   }
   return (
     <p
       className={`font-mono text-[11px] uppercase tracking-[0.22em] ${colors[tone]} ${className}`}
     >
-      <span className="mr-2 inline-block h-1.5 w-1.5 translate-y-[-2px] rounded-full bg-[#7B5CF0] align-middle" />
+      <span className="mr-2 inline-block h-1.5 w-1.5 translate-y-[-2px] rounded-full bg-accent align-middle" />
       {children}
     </p>
   )
@@ -143,10 +143,10 @@ export function Tag({
   tone?: 'cyan' | 'white' | 'navy' | 'dark'
 }) {
   const tones = {
-    cyan: 'bg-[#EAF6FC] text-[#0A1B3D] border-[#0A1B3D]/8',
-    white: 'bg-white text-[#0A1B3D] border-[#0A1B3D]/10',
-    navy: 'bg-[#0A1B3D] text-white border-transparent',
-    dark: 'bg-white/8 text-[#DFF5FF] border-white/18',
+    cyan: 'bg-panel text-ink border-line',
+    white: 'bg-surface text-ink border-line',
+    navy: 'bg-canvas text-white border-transparent',
+    dark: 'bg-white/8 text-slate-muted border-white/18',
   }
   return (
     <span
@@ -168,13 +168,13 @@ export function StatusPill({
     <span
       className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-[11px] tracking-[0.1em] uppercase ${
         tone === 'dark'
-          ? 'border-white/22 bg-white/8 text-[#DFF5FF]'
-          : 'border-[#7B5CF0]/25 bg-[#7B5CF0]/8 text-[#0A1B3D]'
+          ? 'border-white/22 bg-white/8 text-slate-muted'
+          : 'border-accent/25 bg-accent/8 text-ink'
       }`}
     >
       <span className="relative flex h-2 w-2">
-        <span className="absolute inline-flex h-full w-full rounded-full bg-[#7B5CF0] opacity-70" />
-        <span className="relative inline-flex h-2 w-2 rounded-full bg-[#A98BFF]" />
+        <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-70" />
+        <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
       </span>
       {children}
     </span>
@@ -223,7 +223,7 @@ export function SectionHeading({
         {eyebrow && <Eyebrow tone={inverse ? 'light' : 'navy'}>{eyebrow}</Eyebrow>}
         <h2
           className={`mt-4 text-balance text-[34px] leading-[1.06] font-semibold sm:text-[44px] lg:text-[56px] ${
-            inverse ? 'text-white' : 'text-[#0A1B3D]'
+            inverse ? 'text-white' : 'text-ink'
           }`}
         >
           {title}
@@ -231,7 +231,7 @@ export function SectionHeading({
         {body && (
           <p
             className={`mt-5 max-w-[620px] text-[17px] leading-[1.65] ${
-              inverse ? 'text-[#BDEBFF]' : 'text-[#4A5A70]'
+              inverse ? 'text-slate-muted' : 'text-slate-muted'
             } ${align === 'center' ? 'mx-auto' : ''}`}
           >
             {body}

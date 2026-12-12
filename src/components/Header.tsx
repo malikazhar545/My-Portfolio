@@ -10,33 +10,12 @@ const links = [
   { to: '/contact', label: 'Contact' },
 ]
 
-export function BrandMark({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
+export function BrandMark() {
   return (
     <span className="flex items-center gap-3">
-      <span
-        className={`flex h-11 w-11 items-center justify-center rounded-[14px] font-display text-[15px] font-extrabold tracking-tight ${
-          tone === 'light'
-            ? 'bg-white text-[#0A1B3D] shadow-[0_6px_18px_rgba(10,27,61,.18)]'
-            : 'bg-white text-[#0A1B3D]'
-        }`}
-      >
-        AZ
-      </span>
-      <span className="leading-[1.1]">
-        <span
-          className={`block font-sans text-[12px] font-medium ${
-            tone === 'light' ? 'text-[#0A1B3D]/70' : 'text-[#BDEBFF]'
-          }`}
-        >
-          Muhammad Azhar
-        </span>
-        <span
-          className={`block font-display text-[15px] font-bold ${
-            tone === 'light' ? 'text-[#0A1B3D]' : 'text-white'
-          }`}
-        >
-          Shahzad
-        </span>
+      <span aria-hidden="true" className="grid h-11 w-11 place-items-center rounded-xl bg-accent font-display text-sm font-black text-canvas">AZ</span>
+      <span className="font-display text-sm leading-tight font-semibold">
+        Muhammad Azhar<br />Shahzad
       </span>
     </span>
   )
@@ -69,8 +48,8 @@ export default function Header() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-[220ms] ${
         scrolled
-          ? 'border-b border-[#0A1B3D]/8 bg-[#EAF6FC]/85 shadow-[0_6px_24px_rgba(10,27,61,.08)] backdrop-blur-xl'
-          : 'border-b border-transparent'
+          ? 'border-b border-white/10 bg-canvas/75 backdrop-blur-xl'
+          : 'border-b border-transparent bg-transparent'
       }`}
     >
       <div className="mx-auto flex h-[76px] w-full max-w-[1200px] items-center justify-between px-6 md:px-10 xl:px-0">
@@ -78,29 +57,19 @@ export default function Header() {
           <BrandMark />
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Primary" className="nav-glass hidden items-center gap-1 rounded-full p-1 lg:flex">
           {links.map((l) => (
             <NavLink
               key={l.to}
               to={l.to}
               end={l.to === '/'}
               className={({ isActive }) =>
-                `group relative flex min-h-[44px] items-center px-4 font-sans text-[15px] font-medium transition-colors ${
-                  isActive ? 'text-[#0A1B3D]' : 'text-[#0A1B3D]/70 hover:text-[#0A1B3D]'
+                `flex min-h-[44px] items-center rounded-full px-4 font-sans text-[15px] font-medium transition-colors ${
+                  isActive ? 'bg-white/14 text-ink' : 'text-ink/80 hover:bg-white/8 hover:text-ink'
                 }`
               }
             >
-              {({ isActive }) => (
-                <>
-                  {l.label}
-                  <span
-                    aria-hidden
-                    className={`absolute inset-x-4 bottom-2.5 h-px origin-left bg-[#0A1B3D] transition-transform duration-300 ${
-                      isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-                    }`}
-                  />
-                </>
-              )}
+              {l.label}
             </NavLink>
           ))}
         </nav>
@@ -117,9 +86,9 @@ export default function Header() {
           aria-controls="mobile-menu"
           aria-label={open ? 'Close menu' : 'Open menu'}
           onClick={() => setOpen((v) => !v)}
-          className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-[#0A1B3D] text-white transition-transform hover:-translate-y-0.5 lg:hidden"
+          className="flex h-11 w-11 items-center justify-center nav-glass rounded-full text-white transition-transform hover:-translate-y-0.5 lg:hidden"
         >
-          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+          <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
             {open ? (
               <>
                 <path d="M5 5l10 10" />
@@ -137,7 +106,8 @@ export default function Header() {
 
       <div
         id="mobile-menu"
-        className={`overflow-hidden bg-[#0A1B3D] transition-[max-height,opacity] duration-300 lg:hidden ${
+        inert={!open}
+        className={`nav-glass mx-4 overflow-hidden rounded-2xl transition-[max-height,opacity] duration-300 lg:hidden ${
           open ? 'max-h-[520px] opacity-100' : 'max-h-0 opacity-0'
         }`}
       >
@@ -147,17 +117,18 @@ export default function Header() {
               key={l.to}
               to={l.to}
               end={l.to === '/'}
+              onClick={() => setOpen(false)}
               style={{ transitionDelay: open ? `${i * 40}ms` : '0ms' }}
               className={({ isActive }) =>
                 `flex min-h-[52px] items-center border-b border-white/10 font-display text-[19px] font-semibold transition-all ${
                   open ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'
-                } ${isActive ? 'text-[#78CBF5]' : 'text-white'}`
+                } ${isActive ? 'text-accent' : 'text-white'}`
               }
             >
               {l.label}
             </NavLink>
           ))}
-          <Button to="/contact" variant="white" className="mt-7 w-full">
+          <Button to="/contact" onClick={() => setOpen(false)} className="mt-7 w-full">
             Let&apos;s work together
           </Button>
         </nav>

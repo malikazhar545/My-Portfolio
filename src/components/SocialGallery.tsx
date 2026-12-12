@@ -46,7 +46,7 @@ export function Lightbox({
       role="dialog"
       aria-modal="true"
       aria-label={`Social media design sample ${index + 1} of ${socialPosts.length}`}
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-[#03102D]/92 p-4 backdrop-blur-md sm:p-8"
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-panel p-4 backdrop-blur-md sm:p-8"
       onClick={onClose}
     >
       <button
@@ -76,9 +76,9 @@ export function Lightbox({
         <img
           src={post.src}
           alt={`Social media design sample ${index + 1}`}
-          className="max-h-[78vh] w-auto rounded-[20px] border border-white/15 shadow-[0_24px_60px_rgba(3,16,45,.6)]"
+          className="max-h-[78vh] w-auto rounded-[20px] border border-white/15 "
         />
-        <figcaption className="mt-4 text-center font-mono text-[11px] tracking-[0.18em] text-[#78CBF5] uppercase">
+        <figcaption className="mt-4 text-center font-mono text-[11px] tracking-[0.18em] text-accent uppercase">
           {String(index + 1).padStart(2, '0')} / {String(socialPosts.length).padStart(2, '0')}
         </figcaption>
       </figure>
@@ -114,7 +114,7 @@ export function SocialGrid({
             type="button"
             onClick={() => onSelect(i)}
             aria-label={`Open social media design sample ${i + 1}`}
-            className="group relative block aspect-[4/5] w-full cursor-zoom-in overflow-hidden rounded-[20px] border border-[#0A1B3D]/8 bg-[#EAF6FC] shadow-[0_8px_24px_rgba(10,27,61,.1)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_38px_rgba(10,27,61,.22)]"
+            className="group relative block aspect-[4/5] w-full cursor-zoom-in overflow-hidden rounded-[20px] border border-line bg-panel  transition-all duration-300 hover:-translate-y-1 "
           >
             <img
               src={post.src}
@@ -125,7 +125,7 @@ export function SocialGrid({
             />
             <span
               aria-hidden
-              className="absolute inset-0 bg-gradient-to-t from-[#03102D]/55 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+              className="absolute inset-0 bg-gradient-to-t from-canvas/55 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
             />
             <span
               aria-hidden

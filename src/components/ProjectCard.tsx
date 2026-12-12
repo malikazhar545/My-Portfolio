@@ -17,10 +17,10 @@ export default function ProjectCard({
 }) {
   return (
     <article
-      className={`group relative flex flex-col overflow-hidden rounded-[26px] border bg-white p-5 transition-all duration-300 hover:-translate-y-1 sm:p-7 ${
+      className={`glass-surface group relative flex flex-col overflow-hidden rounded-[26px] p-5 transition-all duration-300 hover:-translate-y-1 sm:p-7 ${
         featured
-          ? "border-[#0E86BE]/30 shadow-[0_14px_34px_rgba(10,27,61,.16),0_0_38px_rgba(31,168,224,.16)] hover:shadow-[0_20px_46px_rgba(10,27,61,.24),0_0_44px_rgba(31,168,224,.24)] lg:flex-row lg:items-center lg:gap-10 lg:p-9"
-          : "border-[#0A1B3D]/8 shadow-[0_8px_24px_rgba(10,27,61,.1)] hover:shadow-[0_14px_34px_rgba(10,27,61,.2)]"
+          ? "border-accent/30 lg:flex-row lg:items-center lg:gap-10 lg:p-9"
+          : ""
       }`}
       style={{ ["--accent" as string]: project.accent }}
     >
@@ -30,7 +30,7 @@ export default function ProjectCard({
           className="absolute inset-x-8 top-0 h-px"
           style={{
             background:
-              "linear-gradient(90deg, transparent, rgba(31,168,224,.85), transparent)",
+              "linear-gradient(90deg, transparent, var(--color-accent), transparent)",
           }}
         />
       )}
@@ -45,17 +45,17 @@ export default function ProjectCard({
 
       <div className={`flex flex-1 flex-col ${featured ? "lg:py-2" : ""}`}>
         <div className="mt-6 flex items-center gap-3 lg:mt-0">
-          <span className="font-mono text-[13px] font-bold text-[#0E86BE]">
+          <span className="font-mono text-[13px] font-bold text-accent">
             {project.number}
           </span>
-          <span className="h-px flex-1 bg-[#0A1B3D]/10" />
-          <span className="font-mono text-[11px] tracking-[0.12em] text-[#4A5A70] uppercase">
+          <span className="h-px flex-1 bg-canvas" />
+          <span className="font-mono text-[11px] tracking-[0.12em] text-slate-muted uppercase">
             {project.year}
           </span>
         </div>
 
         <h3
-          className={`mt-4 font-semibold text-[#0A1B3D] ${
+          className={`mt-4 font-semibold text-ink ${
             featured
               ? "text-[30px] leading-tight lg:text-[38px]"
               : "text-[24px] leading-tight"
@@ -63,13 +63,13 @@ export default function ProjectCard({
         >
           {project.title}
         </h3>
-        <p className="mt-1.5 font-mono text-[11px] tracking-[0.12em] text-[#0E86BE] uppercase">
+        <p className="mt-1.5 font-mono text-[11px] tracking-[0.12em] text-accent uppercase">
           {project.category}
         </p>
-        <p className="mt-3 text-[14px] font-semibold text-[#0A1B3D]">
+        <p className="mt-3 text-[14px] font-semibold text-ink">
           {project.role}
         </p>
-        <p className="mt-4 max-w-[52ch] text-[16px] leading-[1.6] text-[#4A5A70]">
+        <p className="mt-4 max-w-[52ch] text-[16px] leading-[1.6] text-slate-muted">
           {project.summary}
         </p>
 
@@ -82,7 +82,7 @@ export default function ProjectCard({
         <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
           <Link
             to={`/projects/${project.id}`}
-            className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-[#0A1B3D] transition-colors hover:text-[#087EEA]"
+            className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-ink transition-colors hover:text-accent"
           >
             View case study
             <ArrowIcon className="transition-transform duration-300 group-hover:translate-x-1" />
@@ -93,7 +93,7 @@ export default function ProjectCard({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Visit the live ${project.title} website (opens in a new tab)`}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#0A1B3D]/12 text-[#0A1B3D] transition-all hover:-translate-y-0.5 hover:border-[#0A1B3D]/35 hover:bg-[#EAF6FC]"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-line text-ink transition-all hover:-translate-y-0.5 hover:border-line hover:bg-panel"
           >
             <ExternalIcon className="h-4 w-4" />
           </a>

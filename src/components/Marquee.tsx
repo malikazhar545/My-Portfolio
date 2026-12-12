@@ -40,14 +40,14 @@ export function SkillsMarquee({ items }: { items: string[] }) {
     <div className="flex items-center">
       {items.map((s) => (
         <span key={s} className="flex items-center whitespace-nowrap">
-          <span className="px-6 font-sans text-[15px] font-medium text-[#0A1B3D]/85">{s}</span>
-          <span className="h-1.5 w-1.5 rounded-full bg-[#7B5CF0]/70" />
+          <span className="px-6 font-sans text-[15px] font-medium text-ink/85">{s}</span>
+          <span className="h-1.5 w-1.5 rounded-full bg-accent/70" />
         </span>
       ))}
     </div>
   )
   return (
-    <div className="border-y border-[#0A1B3D]/8 bg-[#EAF6FC] py-5">
+    <div className="border-y border-line bg-panel py-5">
       <Marquee duration={46}>{row}</Marquee>
       <span className="sr-only">Skills: {items.join(', ')}</span>
     </div>
@@ -78,13 +78,13 @@ export function SocialCard({
       />
       <span
         aria-hidden
-        className="absolute inset-0 bg-gradient-to-t from-[#03102D]/45 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover/card:opacity-100"
+        className="absolute inset-0 bg-gradient-to-t from-canvas/45 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover/card:opacity-100"
       />
     </>
   )
 
   const shell =
-    'group/card relative mx-3 aspect-[4/5] w-[168px] shrink-0 overflow-hidden rounded-[20px] border border-white/15 bg-[#03102D] sm:w-[200px]'
+    'group/card relative mx-3 aspect-[4/5] w-[168px] shrink-0 overflow-hidden rounded-[20px] border border-white/15 bg-panel sm:w-[200px]'
 
   if (!onSelect) return <div className={shell}>{inner}</div>
 
@@ -94,7 +94,7 @@ export function SocialCard({
       onClick={() => onSelect(index)}
       aria-label={`Open social media design sample ${index + 1}`}
       tabIndex={tabIndex}
-      className={`${shell} cursor-zoom-in transition-shadow hover:shadow-[0_0_32px_rgba(31,168,224,.4)]`}
+      className={`${shell} cursor-zoom-in transition-shadow `}
     >
       {inner}
     </button>

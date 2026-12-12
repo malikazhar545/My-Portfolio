@@ -4,7 +4,7 @@ export const site = {
   whatsapp: '+92 327 0543738',
   whatsappHref: 'https://wa.me/923270543738',
   location: 'Lahore, Pakistan · Remote worldwide',
-  resume: '/Muhammad-Azhar-Shahzad-Resume.pdf',
+  resume: '/Muhammad-Azhar-Shahzad-SaaS-Product-Designer.pdf',
   tagline:
     'UI/UX, web and graphic designer creating modern digital work for ambitious brands.',
 }
